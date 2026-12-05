@@ -1644,7 +1644,7 @@ body.calm.theme-glass .card, body.calm.theme-glass .dinner-box { background: rgb
     if (showMoney && !pbCtl) pbCtl = window.PiggyBank.mount(moneyBox, { ...base, history: 6,
       locked: () => !unlocked(), guard: parentOnly, by: myUid,
       write: writer(() => { if (pbCtl) pbCtl.update(); renderGrid(); }) });
-    if (showRoom && !roomCtl) roomCtl = window.PokeRoom.mount(roomBox, { ...base, write: writer(() => { if (stk) drawStickers(); renderGrid(); }) });
+    if (showRoom && !roomCtl) roomCtl = window.PokeRoom.mount(roomBox, { ...base, guard: parentOnly, write: writer(() => { if (stk) drawStickers(); renderGrid(); }) });
   }
   // 미션 ✓: 가족 문서 kids.{k}.mdone.{오늘}.{미션} (우리가족 앱과 같이 보임). 바로 보이게 이 기기에서도 먼저 바꿈
   // 가족 문서에 쓰고 이 화면에도 바로 반영 (예시 화면은 kidsWrite 가 이미 바꿈)
